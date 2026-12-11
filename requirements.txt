@@ -1,3 +1,9 @@
-fastapi==0.115.0
-jinja2>=3.1.4
-urllib3>=2.2.2
+# FastAPI n'est plus figé en 0.115.0 (qui verrouillait starlette <0.39.0)
+# [standard] apporte fastapi-cli + uvicorn, nécessaires à "python -m fastapi run"
+fastapi[standard]
+# Plancher de sécurité sur la dépendance transitive : CVE-2024-47874, CVE-2026-48818, CVE-2026-54283
+starlette>=1.3.1
+# Dépendances importées par app/ mais absentes jusqu'ici (le conteneur ne démarrait pas)
+requests>=2.32.4
+python-dotenv>=1.0.1
+urllib3>=2.5.0
