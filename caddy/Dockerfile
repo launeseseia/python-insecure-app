@@ -1,3 +1,6 @@
+# Dockerfile hérité du projet d'origine (trottomv/python-insecure-app), hors périmètre du livrable : l'image déployée est Dockerfile.hardened.
+# checkov:skip=CKV_DOCKER_2:Image de démonstration héritée, non déployée ; le HEALTHCHECK est porté par Dockerfile.hardened
+# checkov:skip=CKV_DOCKER_3:Reverse proxy Caddy hérité ; non utilisé par le livrable (image applicative = Dockerfile.hardened)
 ARG CADDY_VERSION=2.11.3
 
 FROM caddy:${CADDY_VERSION}-builder AS builder
