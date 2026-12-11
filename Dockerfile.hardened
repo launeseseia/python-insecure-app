@@ -3,21 +3,29 @@
 # =============================================================================
 # STAGE 1 : BUILDER (Installation isolée des dépendances Python dans /opt/venv)
 # =============================================================================
-FROM python:3.13-slim-trixie AS builder
- 
+# Même distribution ET même paquet python3 que l'image distroless finale (Debian 13 "trixie") :
+# le lien /opt/venv/bin/python3 pointera vers /usr/bin/python3, qui existe dans distroless.
+FROM debian:trixie-slim AS builder
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     VIRTUAL_ENV=/opt/venv
- 
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
- 
+
 RUN python3 -m venv ${VIRTUAL_ENV}
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
- 
+
 COPY requirements.txt .
+# pip est désinstallé à la fin : aucun gestionnaire de paquets dans l'image d'exécution
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
- 
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip uninstall -y pip
+
 # =============================================================================
 # STAGE 2 : RUNTIME DISTROLESS NON-ROOT (Zéro shell, zéro outil d'attaque)
 # =============================================================================
