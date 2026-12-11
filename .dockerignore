@@ -1,13 +1,14 @@
 .*
 *.md
 *.svg
-*.txt
+#*.txt
 **/__pycache__
 **/*.po
 **/lost+found
 Dockerfile*
 LICENSE
 Makefile
-requirements/*.in
+#requirements/*.in
 scripts
 tests
+!requirements.txt
