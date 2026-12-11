@@ -58,7 +58,7 @@ resource "google_compute_firewall" "allow_ssh_iap" {
 # 3. BASE DE DONNÉES CLOUD SQL DURCIE (Privée, SSL/TLS forcé, Backups actifs)
 # -----------------------------------------------------------------------------
 resource "google_sql_database_instance" "app_db" {
-  # checkov:skip=CKV_GCP_79:Instance de pré-production ne nécessitant pas de flags d'audit avancés (Validation AppSec)
+  # checkov:skip=CKV_GCP_79:Version majeure POSTGRES_15 figée pour compatibilité applicative ; montée de version planifiée (Validation AppSec)
   name                = "python-app-postgres-prod"
   database_version    = "POSTGRES_15"
   region              = "europe-west1"
@@ -94,6 +94,41 @@ resource "google_sql_database_instance" "app_db" {
     database_flags {
       name  = "log_min_duration_statement"
       value = "-1"
+    }
+
+    database_flags {
+      name  = "log_lock_waits"
+      value = "on"
+    }
+
+    database_flags {
+      name  = "log_hostname"
+      value = "on"
+    }
+
+    database_flags {
+      name  = "log_min_error_statement"
+      value = "error"
+    }
+
+    database_flags {
+      name  = "log_statement"
+      value = "ddl"
+    }
+
+    database_flags {
+      name  = "log_error_verbosity"
+      value = "default"
+    }
+
+    database_flags {
+      name  = "log_duration"
+      value = "on"
+    }
+
+    database_flags {
+      name  = "cloudsql.enable_pgaudit"
+      value = "on"
     }
   }
 }

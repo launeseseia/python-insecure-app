@@ -1,4 +1,7 @@
 # syntax=docker/dockerfile:1
+# Dockerfile hérité du projet d'origine (trottomv/python-insecure-app), hors périmètre du livrable : l'image déployée est Dockerfile.hardened.
+# checkov:skip=CKV_DOCKER_2:Image de démonstration héritée, non déployée ; le HEALTHCHECK est porté par Dockerfile.hardened
+# checkov:skip=CKV_DOCKER_3:Base distroless ':nonroot' : l'image s'exécute déjà sous l'UID 65532 sans instruction USER explicite
 
 ARG VIRTUAL_ENV=/opt/venv
 ARG WORKDIR=/home

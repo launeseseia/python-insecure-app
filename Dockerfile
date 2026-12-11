@@ -1,4 +1,6 @@
 # syntax=docker/dockerfile:1
+# Dockerfile hérité du projet d'origine (trottomv/python-insecure-app), hors périmètre du livrable : l'image déployée est Dockerfile.hardened.
+# checkov:skip=CKV_DOCKER_2:Image de démonstration héritée, non déployée ; le HEALTHCHECK est porté par Dockerfile.hardened
 
 FROM python:3.13-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b AS debian
 
